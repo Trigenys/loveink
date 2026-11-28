@@ -66,7 +66,8 @@ jobs:
   e2e:
     needs: impact
     if: ${{ contains(fromJSON(needs.impact.outputs.gates), 'e2e') }}
-    runs-on: ubuntu-latest
+    # Image figée : ubuntu-latest est passé en 26.04, que Playwright 1.58 ne prend pas en charge.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       # Garde-fou : la configuration Playwright refuse tout hôte distant sans E2E_ALLOW_PROD=1.
