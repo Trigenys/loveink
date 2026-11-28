@@ -98,7 +98,8 @@ test.describe('Barre de navigation', () => {
         await openFeed(page);
         await page.fill('#navSearchInput', 'lisbonne');
         await page.press('#navSearchInput', 'Enter');
-        await expect(page).toHaveURL(/\/feed\.html$/);
+        // Hébergement Firebase (prod et émulateur) : cleanUrls sert /feed.html sous /feed.
+        await expect(page).toHaveURL(/\/feed(\.html)?$/);
         await expect(page.locator('#storiesGrid')).toContainText('Minuit à Lisbonne');
         expect(await storyTitles(page)).not.toContain('Nos étés');
         await page.fill('#navSearchInput', '');
@@ -110,7 +111,7 @@ test.describe('Barre de navigation', () => {
         await page.goto('/publier.html');
         await page.fill('#navSearchInput', 'Jules');
         await page.press('#navSearchInput', 'Enter');
-        await expect(page).toHaveURL(/\/feed\.html\?q=Jules$/);
+        await expect(page).toHaveURL(/\/feed(\.html)?\?q=Jules$/);
         await expect(page.locator('#storiesGrid')).toContainText('Nos étés');
         expect(await storyTitles(page)).not.toContain('Lisbonne');
         await expect(page.locator('#navSearchInput')).toHaveValue('Jules');
